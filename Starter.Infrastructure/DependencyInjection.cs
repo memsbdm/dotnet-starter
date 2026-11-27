@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Starter.Application.Abstractions.Persistence;
 using Starter.Application.Abstractions.Security;
 using Starter.Infrastructure.Persistence;
+using Starter.Infrastructure.Persistence.Interceptors;
 using Starter.Infrastructure.Persistence.Repositories;
 using Starter.Infrastructure.Security;
 
@@ -13,8 +14,12 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlite(configuration.GetConnectionString("Starter")));
+        services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<TimestampInterceptor>();
+        services.AddDbContext<AppDbContext>((serviceProvider, options) =>
+            options
+                .UseSqlite(configuration.GetConnectionString("Starter"))
+                .AddInterceptors(serviceProvider.GetRequiredService<TimestampInterceptor>()));
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IPasswordHasher, PasswordHasher>();
 
