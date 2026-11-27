@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using Starter.Application.Features.Auth;
 using Starter.Domain.ValueObjects;
 
@@ -7,14 +6,8 @@ namespace Starter.Api.Features.Auth;
 public static class RegisterEndpoint
 {
     public sealed record Request(
-        [Required]
-        [EmailAddress]
-        [StringLength(254)]
-        string Email,
-
-        [Required]
-        [StringLength(32, MinimumLength = 8)]
-        string Password);
+        string? Email,
+        string? Password);
 
     public static RouteHandlerBuilder MapRegisterEndpoint(this IEndpointRouteBuilder endpoints)
     {

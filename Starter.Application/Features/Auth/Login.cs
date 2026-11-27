@@ -7,8 +7,8 @@ using Starter.Domain.ValueObjects;
 namespace Starter.Application.Features.Auth;
 
 public sealed record LoginCommand(
-    string Email,
-    string Password);
+    string? Email,
+    string? Password);
 
 public sealed record LoginSuccess(User User);
 public sealed record InvalidCredentials;

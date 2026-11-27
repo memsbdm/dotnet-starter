@@ -7,8 +7,8 @@ using Starter.Domain.ValueObjects;
 namespace Starter.Application.Features.Auth;
 
 public sealed record RegisterCommand(
-    string Email,
-    string Password);
+    string? Email,
+    string? Password);
 
 public sealed record RegisterSuccess;
 public sealed record EmailAlreadyTaken;

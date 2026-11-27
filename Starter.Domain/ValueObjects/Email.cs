@@ -11,7 +11,7 @@ public class Email
         Value = value;
     }
 
-    public static OneOf<Email, InvalidEmail> Create(string value)
+    public static OneOf<Email, InvalidEmail> Create(string? value)
     {
         if (string.IsNullOrWhiteSpace(value))
         {
@@ -20,13 +20,18 @@ public class Email
 
         value = value.Trim();
 
+        if (value.Length > 254)
+        {
+            return new InvalidEmail("Email must be at most 254 characters long.");
+        }
+
         if (!value.Contains('@'))
         {
             return new InvalidEmail("Email must contain '@' symbol.");
         }
 
-        var idx = value.IndexOf('@');
-        if (idx == 0 || idx == value.Length - 1)
+        var separatorIndex = value.IndexOf('@');
+        if (separatorIndex == 0 || separatorIndex == value.Length - 1)
         {
             return new InvalidEmail("Email must have characters before and after '@' symbol.");
         }

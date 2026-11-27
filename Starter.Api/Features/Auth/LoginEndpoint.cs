@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -10,14 +9,8 @@ namespace Starter.Api.Features.Auth;
 public static class LoginEndpoint
 {
     public sealed record Request(
-        [Required]
-        [EmailAddress]
-        [StringLength(254)]
-        string Email,
-
-        [Required]
-        [StringLength(32, MinimumLength = 8)]
-        string Password);
+        string? Email,
+        string? Password);
 
     public static RouteHandlerBuilder MapLoginEndpoint(this IEndpointRouteBuilder endpoints)
     {

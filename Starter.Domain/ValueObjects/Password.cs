@@ -11,7 +11,7 @@ public class Password
         Value = value;
     }
 
-    public static OneOf<Password, InvalidPassword> Create(string value)
+    public static OneOf<Password, InvalidPassword> Create(string? value)
     {
         if (string.IsNullOrWhiteSpace(value))
         {
