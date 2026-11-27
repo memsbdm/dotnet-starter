@@ -15,10 +15,11 @@ public partial class InitialCreate : Migration
             name: "Users",
             columns: table => new
             {
-                Id = table.Column<Guid>(type: "TEXT", nullable: false),
-                CreatedAt = table.Column<DateTimeOffset>(type: "TEXT", nullable: false),
-                Email = table.Column<string>(type: "TEXT", nullable: false),
-                PasswordHash = table.Column<string>(type: "TEXT", nullable: false)
+                Id = table.Column<Guid>(type: "uuid", nullable: false),
+                CreatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
+                UpdatedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
+                Email = table.Column<string>(type: "text", nullable: false),
+                PasswordHash = table.Column<string>(type: "text", nullable: false)
             },
             constraints: table =>
             {

@@ -14,11 +14,14 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
+        var connectionString = configuration.GetConnectionString("Starter")
+            ?? throw new InvalidOperationException("Connection string 'Starter' is required.");
+
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<TimestampInterceptor>();
         services.AddDbContext<AppDbContext>((serviceProvider, options) =>
             options
-                .UseSqlite(configuration.GetConnectionString("Starter"))
+                .UseNpgsql(connectionString)
                 .AddInterceptors(serviceProvider.GetRequiredService<TimestampInterceptor>()));
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IPasswordHasher, PasswordHasher>();
