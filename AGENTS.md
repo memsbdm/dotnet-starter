@@ -13,6 +13,7 @@ This repository is a .NET 10 starter built with ASP.NET Core Minimal APIs, Entit
 
 ## Verification
 
+- Lefthook formats and stages code before commits and runs the full test suite before pushes.
 - Run `dotnet build --no-restore` after code changes when packages are already restored.
 - Run `dotnet test` before committing behavior changes. Integration tests require Docker.
 - Run `dotnet format --verify-no-changes` when a change affects formatting or analyzers.

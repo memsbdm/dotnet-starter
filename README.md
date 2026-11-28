@@ -38,3 +38,13 @@ Health probes are available at:
 ```bash
 dotnet test
 ```
+
+## Git hooks
+
+Install [Lefthook](https://lefthook.dev/install/) on your machine, then install the repository hooks once after cloning:
+
+```bash
+lefthook install
+```
+
+The pre-commit hook formats code and stages its fixes. The pre-push hook runs all tests and therefore requires Docker for the integration-test PostgreSQL container.

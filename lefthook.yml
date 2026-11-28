@@ -1,0 +1,10 @@
+pre-commit:
+  commands:
+    format:
+      run: dotnet format --no-restore
+      stage_fixed: true
+
+pre-push:
+  commands:
+    test:
+      run: dotnet test --no-restore
