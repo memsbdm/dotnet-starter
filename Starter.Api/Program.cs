@@ -1,11 +1,13 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Starter.Api.Features.Auth;
 using Starter.Api.Health;
+using Starter.Api.Observability;
 using Starter.Application.Features.Auth;
 using Starter.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddObservability();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApiHealthChecks();
 
